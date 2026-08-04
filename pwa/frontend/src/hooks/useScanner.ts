@@ -1,34 +1,50 @@
-import { useState } from "react";
-import { scanQRCode } from "../services/scanner";
+import { useCallback, useState } from "react";
+import { scanImage } from "../services/scanner";
 import type { ScanResponse } from "../types/api";
 
-export function useScanner() {
+interface UseScannerResult {
+  loading: boolean;
+  error: string | null;
+  scan: (file: File) => Promise<ScanResponse | null>;
+}
+
+/**
+ * Thin state wrapper around scanImage(). Owns loading/error state only -
+ * it does not navigate anywhere and does not know about routes. Pages
+ * (Upload.tsx, Scanner.tsx) decide what to do with the ScanResponse.
+ */
+export function useScanner(): UseScannerResult {
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<ScanResponse | null>(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
-  const scan = async (qrData: string) => {
+  const scan = useCallback(async (file: File) => {
+    setLoading(true);
+    setError(null);
+
     try {
-      setLoading(true);
-      setError("");
-
-      const response = await scanQRCode({
-        qr_data: qrData,
-      });
-
-      setResult(response);
+      const result = await scanImage(file);
+      return result;
     } catch (err) {
-      console.error(err);
-      setError("Unable to scan QR code.");
+      setError(extractErrorMessage(err));
+      return null;
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  return {
-    loading,
-    result,
-    error,
-    scan,
-  };
+  return { loading, error, scan };
+}
+
+function extractErrorMessage(err: unknown): string {
+  if (typeof err === "object" && err !== null && "response" in err) {
+    const response = (err as { response?: { data?: { detail?: string } } })
+      .response;
+    if (response?.data?.detail) {
+      return response.data.detail;
+    }
+  }
+  if (err instanceof Error) {
+    return err.message;
+  }
+  return "Unable to scan QR code. Please try again.";
 }

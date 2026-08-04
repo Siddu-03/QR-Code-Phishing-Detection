@@ -1,1 +1,417 @@
-[]
+[
+  {
+    "scan_id": "scan_4215ebac1609",
+    "filename": "capture-1785847758070.jpg",
+    "scanned_at": "2026-08-04 12:49:18.258990",
+    "qr": {
+      "decoded": true,
+      "data": "",
+      "qr_type": "QR_CODE",
+      "bounding_box": [
+        [
+          210.0,
+          1.0
+        ],
+        [
+          359.0,
+          20.0
+        ],
+        [
+          343.0,
+          179.0
+        ],
+        [
+          198.0,
+          157.0
+        ]
+      ]
+    },
+    "tamper": {
+      "is_tampered": false,
+      "confidence": 0.4642,
+      "threshold": 0.5,
+      "detectors": [
+        {
+          "name": "edge_consistency",
+          "raw_score": 0.3914,
+          "weight": 0.35,
+          "weighted_score": 0.137
+        },
+        {
+          "name": "contour_consistency",
+          "raw_score": 0.2,
+          "weight": 0.35,
+          "weighted_score": 0.07
+        },
+        {
+          "name": "overlay_detection",
+          "raw_score": 0.8574,
+          "weight": 0.3,
+          "weighted_score": 0.2572
+        },
+        {
+          "name": "pattern_interruption",
+          "raw_score": 0.0,
+          "weight": 0.0,
+          "weighted_score": 0.0
+        }
+      ],
+      "reasons": [
+        "Edge density is inconsistent across image quadrants (possible localized edit)",
+        "Outer boundary approximates to 6 vertices, expected 4 (quadrilateral)",
+        "51.1% of pixels show elevated color saturation (possible overlay sticker)",
+        "Border quiet-zone shows unexpected non-background content"
+      ],
+      "engine": "qr_shield_core.tamper_analysis.TamperDetector"
+    },
+    "url_analysis": {
+      "analyzed": false,
+      "url": null,
+      "is_suspicious": null,
+      "reasons": []
+    },
+    "risk_assessment": {
+      "assessed": true,
+      "risk_level": "SAFE",
+      "score": 0.0,
+      "recommendation": "The QR code appears legitimate. Proceed with standard caution and verify the destination URL in your browser before entering any credentials."
+    },
+    "verdict": "suspicious",
+    "recommendation": "The QR code appears legitimate. Proceed with standard caution and verify the destination URL in your browser before entering any credentials.",
+    "confidence": 0.5496,
+    "processing_times": {
+      "qr_detection_ms": 86.1409999999978,
+      "tamper_analysis_ms": 82.66950000006545,
+      "url_analysis_ms": 0.680400000192094,
+      "risk_assessment_ms": 3.3253999999942607,
+      "report_generation_ms": null,
+      "total_ms": 182.20429999996668
+    }
+  },
+  {
+    "scan_id": "scan_22676e357040",
+    "filename": "capture-1785847753634.jpg",
+    "scanned_at": "2026-08-04 12:49:13.839892",
+    "qr": {
+      "decoded": false,
+      "data": null,
+      "qr_type": null,
+      "bounding_box": null
+    },
+    "tamper": {
+      "is_tampered": true,
+      "confidence": 0.5968,
+      "threshold": 0.5,
+      "detectors": [
+        {
+          "name": "edge_consistency",
+          "raw_score": 0.2652,
+          "weight": 0.35,
+          "weighted_score": 0.0928
+        },
+        {
+          "name": "contour_consistency",
+          "raw_score": 0.7,
+          "weight": 0.35,
+          "weighted_score": 0.245
+        },
+        {
+          "name": "overlay_detection",
+          "raw_score": 0.8632,
+          "weight": 0.3,
+          "weighted_score": 0.259
+        },
+        {
+          "name": "pattern_interruption",
+          "raw_score": 0.0,
+          "weight": 0.0,
+          "weighted_score": 0.0
+        }
+      ],
+      "reasons": [
+        "Edge density is inconsistent across image quadrants (possible localized edit)",
+        "Outer boundary approximates to 13 vertices, expected 4 (quadrilateral)",
+        "Only 0/3 finder-pattern (nested square) contours detected \u2014 possible finder pattern damage",
+        "55.8% of pixels show elevated color saturation (possible overlay sticker)",
+        "Border quiet-zone shows unexpected non-background content"
+      ],
+      "engine": "qr_shield_core.tamper_analysis.TamperDetector"
+    },
+    "url_analysis": {
+      "analyzed": false,
+      "url": null,
+      "is_suspicious": null,
+      "reasons": []
+    },
+    "risk_assessment": {
+      "assessed": true,
+      "risk_level": "SAFE",
+      "score": 0.179,
+      "recommendation": "The QR code appears legitimate. Proceed with standard caution and verify the destination URL in your browser before entering any credentials."
+    },
+    "verdict": "no_qr_found",
+    "recommendation": "The QR code appears legitimate. Proceed with standard caution and verify the destination URL in your browser before entering any credentials.",
+    "confidence": 0.5894,
+    "processing_times": {
+      "qr_detection_ms": 93.93339999996897,
+      "tamper_analysis_ms": 84.42990000003192,
+      "url_analysis_ms": 0.6224999999631109,
+      "risk_assessment_ms": 3.1916000000364875,
+      "report_generation_ms": null,
+      "total_ms": 195.73050000008152
+    }
+  },
+  {
+    "scan_id": "scan_218c2da1aec2",
+    "filename": "capture-1785847741495.jpg",
+    "scanned_at": "2026-08-04 12:49:01.694378",
+    "qr": {
+      "decoded": false,
+      "data": null,
+      "qr_type": null,
+      "bounding_box": null
+    },
+    "tamper": {
+      "is_tampered": true,
+      "confidence": 0.564,
+      "threshold": 0.5,
+      "detectors": [
+        {
+          "name": "edge_consistency",
+          "raw_score": 0.2503,
+          "weight": 0.35,
+          "weighted_score": 0.0876
+        },
+        {
+          "name": "contour_consistency",
+          "raw_score": 0.7,
+          "weight": 0.35,
+          "weighted_score": 0.245
+        },
+        {
+          "name": "overlay_detection",
+          "raw_score": 0.7712,
+          "weight": 0.3,
+          "weighted_score": 0.2314
+        },
+        {
+          "name": "pattern_interruption",
+          "raw_score": 0.0,
+          "weight": 0.0,
+          "weighted_score": 0.0
+        }
+      ],
+      "reasons": [
+        "Edge density is inconsistent across image quadrants (possible localized edit)",
+        "Outer boundary approximates to 15 vertices, expected 4 (quadrilateral)",
+        "Only 0/3 finder-pattern (nested square) contours detected \u2014 possible finder pattern damage",
+        "58.2% of pixels show elevated color saturation (possible overlay sticker)",
+        "Border quiet-zone shows unexpected non-background content"
+      ],
+      "engine": "qr_shield_core.tamper_analysis.TamperDetector"
+    },
+    "url_analysis": {
+      "analyzed": false,
+      "url": null,
+      "is_suspicious": null,
+      "reasons": []
+    },
+    "risk_assessment": {
+      "assessed": true,
+      "risk_level": "SAFE",
+      "score": 0.1692,
+      "recommendation": "The QR code appears legitimate. Proceed with standard caution and verify the destination URL in your browser before entering any credentials."
+    },
+    "verdict": "no_qr_found",
+    "recommendation": "The QR code appears legitimate. Proceed with standard caution and verify the destination URL in your browser before entering any credentials.",
+    "confidence": 0.5795,
+    "processing_times": {
+      "qr_detection_ms": 88.6982000001808,
+      "tamper_analysis_ms": 78.89019999993252,
+      "url_analysis_ms": 0.5535000000236323,
+      "risk_assessment_ms": 3.008799999861367,
+      "report_generation_ms": null,
+      "total_ms": 186.9171999999253
+    }
+  },
+  {
+    "scan_id": "scan_86989ef0db9c",
+    "filename": "Screenshot 2026-07-22 122106.png",
+    "scanned_at": "2026-08-04 12:48:07.125333",
+    "qr": {
+      "decoded": true,
+      "data": "http://en.m.wikipedia.org",
+      "qr_type": "QR_CODE",
+      "bounding_box": [
+        [
+          42.0,
+          39.0
+        ],
+        [
+          320.0,
+          39.0
+        ],
+        [
+          319.0,
+          316.0
+        ],
+        [
+          42.0,
+          317.0
+        ]
+      ]
+    },
+    "tamper": {
+      "is_tampered": false,
+      "confidence": 0.0188,
+      "threshold": 0.5,
+      "detectors": [
+        {
+          "name": "edge_consistency",
+          "raw_score": 0.0272,
+          "weight": 0.35,
+          "weighted_score": 0.0095
+        },
+        {
+          "name": "contour_consistency",
+          "raw_score": 0.0028,
+          "weight": 0.35,
+          "weighted_score": 0.001
+        },
+        {
+          "name": "overlay_detection",
+          "raw_score": 0.0277,
+          "weight": 0.3,
+          "weighted_score": 0.0083
+        },
+        {
+          "name": "pattern_interruption",
+          "raw_score": 0.0,
+          "weight": 0.0,
+          "weighted_score": 0.0
+        }
+      ],
+      "reasons": [
+        "Edge density is inconsistent across image quadrants (possible localized edit)",
+        "Contour shape deviates from expected QR geometry",
+        "Localized color/texture anomaly suggests a physical overlay"
+      ],
+      "engine": "qr_shield_core.tamper_analysis.TamperDetector"
+    },
+    "url_analysis": {
+      "analyzed": true,
+      "url": "http://en.m.wikipedia.org",
+      "is_suspicious": false,
+      "reasons": [
+        "Not using HTTPS"
+      ]
+    },
+    "risk_assessment": {
+      "assessed": true,
+      "risk_level": "SAFE",
+      "score": 0.045,
+      "recommendation": "The QR code appears legitimate. Proceed with standard caution and verify the destination URL in your browser before entering any credentials."
+    },
+    "verdict": "safe",
+    "recommendation": "The QR code appears legitimate. Proceed with standard caution and verify the destination URL in your browser before entering any credentials.",
+    "confidence": 0.5777,
+    "processing_times": {
+      "qr_detection_ms": 136.61929999989297,
+      "tamper_analysis_ms": 56.00870000012037,
+      "url_analysis_ms": 1.455500000020038,
+      "risk_assessment_ms": 3.0821000000287313,
+      "report_generation_ms": null,
+      "total_ms": 245.9903999999824
+    }
+  },
+  {
+    "scan_id": "scan_747d312c0ab1",
+    "filename": "Screenshot 2026-07-22 122106.png",
+    "scanned_at": "2026-08-04 08:08:08.168923",
+    "qr": {
+      "decoded": true,
+      "data": "http://en.m.wikipedia.org",
+      "qr_type": "QR_CODE",
+      "bounding_box": [
+        [
+          42.0,
+          39.0
+        ],
+        [
+          320.0,
+          39.0
+        ],
+        [
+          319.0,
+          316.0
+        ],
+        [
+          42.0,
+          317.0
+        ]
+      ]
+    },
+    "tamper": {
+      "is_tampered": false,
+      "confidence": 0.0188,
+      "threshold": 0.5,
+      "detectors": [
+        {
+          "name": "edge_consistency",
+          "raw_score": 0.0272,
+          "weight": 0.35,
+          "weighted_score": 0.0095
+        },
+        {
+          "name": "contour_consistency",
+          "raw_score": 0.0028,
+          "weight": 0.35,
+          "weighted_score": 0.001
+        },
+        {
+          "name": "overlay_detection",
+          "raw_score": 0.0277,
+          "weight": 0.3,
+          "weighted_score": 0.0083
+        },
+        {
+          "name": "pattern_interruption",
+          "raw_score": 0.0,
+          "weight": 0.0,
+          "weighted_score": 0.0
+        }
+      ],
+      "reasons": [
+        "Edge density is inconsistent across image quadrants (possible localized edit)",
+        "Contour shape deviates from expected QR geometry",
+        "Localized color/texture anomaly suggests a physical overlay"
+      ],
+      "engine": "qr_shield_core.tamper_analysis.TamperDetector"
+    },
+    "url_analysis": {
+      "analyzed": true,
+      "url": "http://en.m.wikipedia.org",
+      "is_suspicious": false,
+      "reasons": [
+        "Not using HTTPS"
+      ]
+    },
+    "risk_assessment": {
+      "assessed": true,
+      "risk_level": "SAFE",
+      "score": 0.045,
+      "recommendation": "The QR code appears legitimate. Proceed with standard caution and verify the destination URL in your browser before entering any credentials."
+    },
+    "verdict": "safe",
+    "recommendation": "The QR code appears legitimate. Proceed with standard caution and verify the destination URL in your browser before entering any credentials.",
+    "confidence": 0.5777,
+    "processing_times": {
+      "qr_detection_ms": 142.25920000001224,
+      "tamper_analysis_ms": 43.93800000002557,
+      "url_analysis_ms": 1.0603000000060092,
+      "risk_assessment_ms": 3.637699999956112,
+      "report_generation_ms": null,
+      "total_ms": 237.41209999997182
+    }
+  }
+]

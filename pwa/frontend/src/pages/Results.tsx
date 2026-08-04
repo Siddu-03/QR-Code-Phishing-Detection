@@ -1,160 +1,351 @@
 import { useState } from "react";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import {
-  FaBell,
-  FaCamera,
-  FaShieldAlt,
+  FaCheckCircle,
   FaExclamationTriangle,
-  FaVolumeUp,
-  FaTrash,
-  FaFileExport,
-  FaInfoCircle,
+  FaTimesCircle,
+  FaQuestionCircle,
+  FaFilePdf,
+  FaFileCode,
+  FaHome,
 } from "react-icons/fa";
 
-export default function Settings() {
-  const [notifications, setNotifications] = useState(true);
-  const [autoScan, setAutoScan] = useState(true);
-  const [safeBrowsing, setSafeBrowsing] = useState(true);
-  const [warnLinks, setWarnLinks] = useState(true);
-  const [scanSound, setScanSound] = useState(true);
+import type { ScanResponse, Verdict } from "../types/api";
+import { downloadReport, generateReport } from "../services/scanner";
+import Loader from "../components/common/Loader";
+import ErrorCard from "../components/common/ErrorCard";
+
+interface LocationState {
+  result?: ScanResponse;
+}
+
+export default function Results() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const result = (location.state as LocationState | null)?.result;
+
+  const [downloading, setDownloading] = useState<"pdf" | "json" | null>(null);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+
+  if (!result) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center px-6">
+        <div className="bg-white rounded-3xl shadow-xl p-10 max-w-lg text-center">
+          <h1 className="text-2xl font-bold mb-3">No scan result to show</h1>
+          <p className="text-gray-500 mb-6">
+            Scan results only appear here right after a scan. Upload an
+            image or use the live scanner to get started.
+          </p>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl"
+          >
+            <FaHome /> Back to Home
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const handleDownloadPdf = async () => {
+    setDownloadError(null);
+    setDownloading("pdf");
+    try {
+      await generateReport(result.scan_id, "pdf");
+      const blob = await downloadReport(result.scan_id, "pdf");
+      triggerBlobDownload(blob, `qr_shield_report_${result.scan_id}.pdf`);
+    } catch (err) {
+      setDownloadError("Unable to generate or download the PDF report.");
+      console.error(err);
+    } finally {
+      setDownloading(null);
+    }
+  };
+
+  const handleDownloadJson = () => {
+    // The full ScanResponse is already available client-side from the
+    // /scan call - no need to hit the network again for this one.
+    const blob = new Blob([JSON.stringify(result, null, 2)], {
+      type: "application/json",
+    });
+    triggerBlobDownload(blob, `qr_shield_report_${result.scan_id}.json`);
+  };
 
   return (
-    <div className="min-h-screen bg-gray-100 py-10 px-4">
-      <div className="max-w-3xl mx-auto">
+    <div className="min-h-screen bg-gray-100 py-10 px-6">
+      <div className="max-w-4xl mx-auto space-y-6">
+        <VerdictBanner result={result} />
 
-        <h1 className="text-4xl font-bold text-center mb-8">
-          ⚙️ Settings
-        </h1>
-
-        {/* Security Settings */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
-
-          <h2 className="text-2xl font-semibold mb-5">
-            Security & Scanner
-          </h2>
-
-          <SettingToggle
-            icon={<FaBell />}
-            title="Enable Notifications"
-            checked={notifications}
-            onChange={() => setNotifications(!notifications)}
+        <Section title="QR Information">
+          <Row label="Decoded" value={result.qr.decoded ? "Yes" : "No"} />
+          <Row label="Data" value={result.qr.data ?? "—"} mono />
+          <Row label="QR Type" value={result.qr.qr_type ?? "—"} />
+          <Row
+            label="Bounding Box"
+            value={
+              result.qr.bounding_box
+                ? JSON.stringify(result.qr.bounding_box)
+                : "—"
+            }
+            mono
           />
+        </Section>
 
-          <SettingToggle
-            icon={<FaCamera />}
-            title="Auto Scan"
-            checked={autoScan}
-            onChange={() => setAutoScan(!autoScan)}
+        <Section title="Tamper Analysis">
+          <Row
+            label="Tampered"
+            value={result.tamper.is_tampered ? "Yes" : "No"}
           />
-
-          <SettingToggle
-            icon={<FaShieldAlt />}
-            title="Safe Browsing Alerts"
-            checked={safeBrowsing}
-            onChange={() => setSafeBrowsing(!safeBrowsing)}
+          <Row
+            label="Confidence"
+            value={formatPercent(result.tamper.confidence)}
           />
-
-          <SettingToggle
-            icon={<FaExclamationTriangle />}
-            title="Warn Before Opening Suspicious Links"
-            checked={warnLinks}
-            onChange={() => setWarnLinks(!warnLinks)}
+          <Row label="Threshold" value={formatPercent(result.tamper.threshold)} />
+          <Row
+            label="Detectors"
+            value={
+              result.tamper.detectors.length
+                ? result.tamper.detectors
+                    .map(
+                      (d) =>
+                        `${d.name} (raw ${d.raw_score.toFixed(2)}, weight ${d.weight.toFixed(2)}, weighted ${d.weighted_score.toFixed(2)})`
+                    )
+                    .join("; ")
+                : "—"
+            }
           />
-
-          <SettingToggle
-            icon={<FaVolumeUp />}
-            title="Scan Sound"
-            checked={scanSound}
-            onChange={() => setScanSound(!scanSound)}
+          <Row
+            label="Reasons"
+            value={
+              result.tamper.reasons.length
+                ? result.tamper.reasons.join("; ")
+                : "None"
+            }
           />
+        </Section>
 
-        </div>
+        <Section title="URL Analysis">
+          <Row label="Analyzed" value={result.url_analysis.analyzed ? "Yes" : "No"} />
+          <Row label="URL" value={result.url_analysis.url ?? "—"} mono />
+          <Row
+            label="Suspicious"
+            value={
+              result.url_analysis.is_suspicious === null
+                ? "—"
+                : result.url_analysis.is_suspicious
+                ? "Yes"
+                : "No"
+            }
+          />
+          <Row
+            label="Reasons"
+            value={
+              result.url_analysis.reasons.length
+                ? result.url_analysis.reasons.join("; ")
+                : "None"
+            }
+          />
+        </Section>
 
-        {/* Data */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+        <Section title="Risk Assessment">
+          <Row
+            label="Risk Level"
+            value={result.risk_assessment.risk_level ?? "—"}
+          />
+          <Row
+            label="Score"
+            value={
+              result.risk_assessment.score !== null
+                ? formatPercent(result.risk_assessment.score)
+                : "—"
+            }
+          />
+          <Row
+            label="Recommendation"
+            value={result.risk_assessment.recommendation ?? "—"}
+          />
+        </Section>
 
-          <h2 className="text-2xl font-semibold mb-5">
-            Data
-          </h2>
+        <Section title="Final Verdict">
+          <Row label="Verdict" value={formatVerdict(result.verdict)} />
+          <Row label="Confidence" value={formatPercent(result.confidence)} />
+          <Row label="Recommendation" value={result.recommendation ?? "—"} />
+        </Section>
 
+        <Section title="Processing Times">
+          <Row
+            label="QR Detection"
+            value={formatMs(result.processing_times.qr_detection_ms)}
+          />
+          <Row
+            label="Tamper"
+            value={formatMs(result.processing_times.tamper_analysis_ms)}
+          />
+          <Row
+            label="URL"
+            value={formatMs(result.processing_times.url_analysis_ms)}
+          />
+          <Row
+            label="Risk"
+            value={formatMs(result.processing_times.risk_assessment_ms)}
+          />
+          <Row
+            label="Total"
+            value={formatMs(result.processing_times.total_ms)}
+          />
+        </Section>
+
+        {downloadError && <ErrorCard message={downloadError} />}
+        {downloading && <Loader />}
+
+        <div className="flex flex-wrap gap-4 justify-center pt-2 pb-10">
           <button
-            className="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl mb-4 flex items-center justify-center gap-2 transition"
+            onClick={handleDownloadPdf}
+            disabled={downloading !== null}
+            className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white px-6 py-3 rounded-xl transition"
           >
-            <FaTrash />
-            Clear Scan History
+            <FaFilePdf /> Download PDF
           </button>
 
           <button
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl flex items-center justify-center gap-2 transition"
+            onClick={handleDownloadJson}
+            disabled={downloading !== null}
+            className="inline-flex items-center gap-2 bg-slate-700 hover:bg-slate-800 disabled:opacity-50 text-white px-6 py-3 rounded-xl transition"
           >
-            <FaFileExport />
-            Export History
+            <FaFileCode /> Download JSON
           </button>
 
+          <button
+            onClick={() => navigate("/")}
+            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl transition"
+          >
+            <FaHome /> Back to Home
+          </button>
         </div>
-
-        {/* About */}
-        <div className="bg-white rounded-2xl shadow-lg p-6">
-
-          <h2 className="text-2xl font-semibold mb-5">
-            About
-          </h2>
-
-          <div className="flex justify-between items-center">
-
-            <div className="flex items-center gap-3">
-              <FaInfoCircle className="text-blue-600" />
-              <span className="font-medium">
-                Version
-              </span>
-            </div>
-
-            <span className="text-gray-600">
-              v1.0.0
-            </span>
-
-          </div>
-
-        </div>
-
       </div>
     </div>
   );
 }
 
-type SettingToggleProps = {
-  icon: React.ReactNode;
-  title: string;
-  checked: boolean;
-  onChange: () => void;
-};
+// ---------------------------------------------------------------------------
+// Presentational helpers (kept local to Results - promote to
+// components/common only if another page needs the same layout).
+// ---------------------------------------------------------------------------
 
-function SettingToggle({
-  icon,
-  title,
-  checked,
-  onChange,
-}: SettingToggleProps) {
+function VerdictBanner({ result }: { result: ScanResponse }) {
+  const { icon, bg, text } = verdictStyle(result.verdict);
+
   return (
-    <div className="flex justify-between items-center py-4 border-b last:border-none">
-
-      <div className="flex items-center gap-3 text-lg">
-        {icon}
-        <span>{title}</span>
+    <div className={`rounded-3xl shadow-xl p-8 flex items-center gap-4 ${bg}`}>
+      <div className="text-4xl">{icon}</div>
+      <div>
+        <h1 className={`text-3xl font-bold ${text}`}>
+          {formatVerdict(result.verdict)}
+        </h1>
+        <p className="text-gray-600 mt-1">
+          {result.filename} · {new Date(result.scanned_at).toLocaleString()}
+        </p>
       </div>
-
-      <button
-        onClick={onChange}
-        className={`w-14 h-8 rounded-full transition relative ${
-          checked ? "bg-blue-600" : "bg-gray-300"
-        }`}
-      >
-        <div
-          className={`absolute top-1 w-6 h-6 bg-white rounded-full transition ${
-            checked ? "left-7" : "left-1"
-          }`}
-        />
-      </button>
-
     </div>
   );
+}
+
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="bg-white rounded-2xl shadow-lg p-6">
+      <h2 className="text-xl font-semibold mb-4 pb-2 border-b">{title}</h2>
+      <div className="space-y-2">{children}</div>
+    </div>
+  );
+}
+
+function Row({
+  label,
+  value,
+  mono = false,
+}: {
+  label: string;
+  value: string;
+  mono?: boolean;
+}) {
+  return (
+    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 py-1">
+      <span className="text-gray-500 font-medium shrink-0 sm:w-48">
+        {label}
+      </span>
+      <span
+        className={`text-gray-800 break-all text-right sm:text-left ${
+          mono ? "font-mono text-sm" : ""
+        }`}
+      >
+        {value}
+      </span>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Formatting utilities
+// ---------------------------------------------------------------------------
+
+function formatPercent(value: number): string {
+  return `${(value * 100).toFixed(1)}%`;
+}
+
+function formatMs(value: number | null): string {
+  if (value === null) return "—";
+  return `${value.toFixed(1)} ms`;
+}
+
+function formatVerdict(verdict: Verdict): string {
+  return verdict
+    .split("_")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+function verdictStyle(verdict: Verdict) {
+  switch (verdict) {
+    case "safe":
+      return {
+        icon: <FaCheckCircle className="text-green-600" />,
+        bg: "bg-green-50",
+        text: "text-green-700",
+      };
+    case "suspicious":
+      return {
+        icon: <FaExclamationTriangle className="text-yellow-600" />,
+        bg: "bg-yellow-50",
+        text: "text-yellow-700",
+      };
+    case "tampered":
+      return {
+        icon: <FaTimesCircle className="text-red-600" />,
+        bg: "bg-red-50",
+        text: "text-red-700",
+      };
+    default:
+      return {
+        icon: <FaQuestionCircle className="text-gray-500" />,
+        bg: "bg-gray-50",
+        text: "text-gray-700",
+      };
+  }
+}
+
+function triggerBlobDownload(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 }
