@@ -101,6 +101,7 @@
 2026-12-02 10:43:10 | INFO     | app.api.v1.endpoints.camera | Started IP camera stream for https://10.115.70.100:8080/video
 2026-12-02 10:43:11 | INFO     | app.api.v1.endpoints.scan | Scan scan_62d894332d0b completed with verdict=no_qr_found risk_level=SAFE confidence=0.555
 2026-12-02 10:43:14 | INFO     | app.api.v1.endpoints.scan | Scan scan_14e21447dbbe completed with verdict=no_qr_found risk_level=SAFE confidence=0.638
+<<<<<<< HEAD
 2026-12-02 12:45:35 | INFO     | app.core.qr_shield_engine | QR Shield core engine path added to sys.path: C:\Users\nikhi\QR-Code-Phishing-Detection
 2026-12-02 12:45:35 | WARNING  | app.services.qr_service | qr_shield_core qr_detector/tamper_analysis modules not found (Could not find module 'C:\Users\nikhi\QR-Code-Phishing-Detection\pwa\backend\.venv\Lib\site-packages\pyzbar\libzbar-64.dll' (or one of its dependencies). Try using the full path with constructor syntax.). The scan endpoint will return 503 until QR_SHIELD_CORE_PATH points at a valid QR Shield engine checkout.
 2026-12-02 12:45:35 | INFO     | app.services.risk_service | Loaded real QR Shield risk_assessment engine module
@@ -113,3 +114,62 @@
 2026-12-02 12:52:05 | INFO     | app.services.qr_service | Loaded real QR Shield qr_detector + tamper_analysis engine modules
 2026-12-02 12:52:05 | INFO     | app.services.risk_service | Loaded real QR Shield risk_assessment engine module
 2026-12-02 12:52:05 | INFO     | app.services.url_service | Loaded real QR Shield url_analyzer engine module
+=======
+2026-12-02 12:52:28 | INFO     | app.core.qr_shield_engine | QR Shield core engine path added to sys.path: C:\Users\SIDDU\Documents\GitHub\QR-Code-Phishing-Detection
+2026-12-02 12:52:29 | INFO     | app.services.qr_service | Loaded real QR Shield qr_detector + tamper_analysis engine modules
+2026-12-02 12:52:29 | INFO     | app.services.risk_service | Loaded real QR Shield risk_assessment engine module
+2026-12-02 12:52:29 | INFO     | app.services.url_service | Loaded real QR Shield url_analyzer engine module
+2026-12-02 12:52:29 | INFO     | main | QR Shield API starting up in 'development' mode
+2026-12-02 12:53:13 | INFO     | app.api.v1.endpoints.camera | Started IP camera stream for https://10.115.70.100:8080/video
+2026-12-02 12:53:14 | INFO     | app.api.v1.endpoints.camera | Stopped active IP camera stream
+2026-12-02 12:53:20 | INFO     | app.api.v1.endpoints.camera | Started IP camera stream for https://10.115.70.100:8080/video
+2026-12-02 12:53:51 | INFO     | app.api.v1.endpoints.camera | Started IP camera stream for https://10.115.70.100:8081/video
+2026-12-02 12:53:57 | INFO     | app.api.v1.endpoints.camera | Started IP camera stream for https://10.115.70.100:8080/video
+2026-12-02 12:54:04 | INFO     | app.api.v1.endpoints.camera | Started IP camera stream for https://10.115.70.100:8081/video
+2026-12-02 12:56:28 | INFO     | app.api.v1.endpoints.camera | Stopped active IP camera stream
+2026-12-02 12:56:30 | INFO     | app.api.v1.endpoints.scan | Scan scan_0f662138d86c completed with verdict=no_qr_found risk_level=SAFE confidence=0.625
+2026-12-02 12:56:36 | INFO     | app.api.v1.endpoints.camera | Started IP camera stream for https://10.115.70.100:8081/video
+2026-12-02 12:56:37 | INFO     | app.api.v1.endpoints.camera | Stopped active IP camera stream
+2026-12-02 12:56:39 | INFO     | app.api.v1.endpoints.scan | Scan scan_87e4342646a1 completed with verdict=no_qr_found risk_level=SAFE confidence=0.453
+2026-12-02 12:56:41 | INFO     | app.api.v1.endpoints.scan | Scan scan_bf8f6893b358 completed with verdict=no_qr_found risk_level=SAFE confidence=0.554
+2026-12-02 12:56:43 | INFO     | app.api.v1.endpoints.camera | Started IP camera stream for https://10.115.70.100:8081/video
+2026-12-02 12:56:43 | INFO     | app.api.v1.endpoints.scan | Scan scan_edafb2b95c4c completed with verdict=no_qr_found risk_level=SAFE confidence=0.495
+2026-12-02 12:56:44 | INFO     | app.api.v1.endpoints.camera | Stopped active IP camera stream
+2026-12-02 12:56:46 | INFO     | app.api.v1.endpoints.scan | Scan scan_50385def1101 completed with verdict=no_qr_found risk_level=SAFE confidence=0.477
+2026-12-02 12:56:48 | INFO     | app.api.v1.endpoints.scan | Scan scan_78508e146d27 completed with verdict=no_qr_found risk_level=SAFE confidence=0.508
+2026-12-02 12:56:50 | INFO     | app.api.v1.endpoints.scan | Scan scan_c793a3d07054 completed with verdict=no_qr_found risk_level=SAFE confidence=0.457
+2026-12-02 12:56:52 | INFO     | app.api.v1.endpoints.scan | Scan scan_6ea1fb51ab21 completed with verdict=no_qr_found risk_level=SAFE confidence=0.448
+2026-12-02 12:56:55 | INFO     | app.api.v1.endpoints.scan | Scan scan_e747edc8edd9 completed with verdict=no_qr_found risk_level=SAFE confidence=0.550
+2026-12-02 12:56:58 | INFO     | app.api.v1.endpoints.scan | Scan scan_ca62f0a8caa4 completed with verdict=no_qr_found risk_level=SAFE confidence=0.551
+2026-12-02 12:57:00 | INFO     | app.api.v1.endpoints.scan | Scan scan_5ac65a5792c0 completed with verdict=no_qr_found risk_level=SAFE confidence=0.537
+2026-12-02 12:57:03 | INFO     | app.api.v1.endpoints.scan | Scan scan_ccf8c00bfb0b completed with verdict=no_qr_found risk_level=SAFE confidence=0.558
+2026-12-02 12:57:07 | INFO     | app.api.v1.endpoints.scan | Scan scan_40f01791f165 completed with verdict=no_qr_found risk_level=SAFE confidence=0.545
+2026-12-02 12:57:08 | INFO     | app.api.v1.endpoints.scan | Scan scan_684397f74574 completed with verdict=no_qr_found risk_level=SAFE confidence=0.549
+2026-12-02 12:57:12 | INFO     | app.api.v1.endpoints.scan | Scan scan_0dfee6ba958a completed with verdict=no_qr_found risk_level=SAFE confidence=0.542
+2026-12-02 12:57:13 | INFO     | app.api.v1.endpoints.scan | Scan scan_4407fe3fec6a completed with verdict=no_qr_found risk_level=SAFE confidence=0.540
+2026-12-02 12:57:17 | INFO     | app.api.v1.endpoints.scan | Scan scan_3ba9b7d6939f completed with verdict=no_qr_found risk_level=SAFE confidence=0.557
+2026-12-02 12:57:18 | INFO     | app.api.v1.endpoints.scan | Scan scan_38c0d2dfdf02 completed with verdict=no_qr_found risk_level=SAFE confidence=0.556
+2026-12-02 12:57:22 | INFO     | app.api.v1.endpoints.scan | Scan scan_f7bbd7562fde completed with verdict=no_qr_found risk_level=SAFE confidence=0.553
+2026-12-02 12:57:23 | INFO     | app.api.v1.endpoints.scan | Scan scan_e925de2a3bfa completed with verdict=no_qr_found risk_level=SAFE confidence=0.543
+2026-12-02 12:57:27 | INFO     | app.api.v1.endpoints.scan | Scan scan_50a9e312b163 completed with verdict=no_qr_found risk_level=SAFE confidence=0.516
+2026-12-02 12:57:28 | INFO     | app.api.v1.endpoints.scan | Scan scan_37bc3ab558c9 completed with verdict=no_qr_found risk_level=SAFE confidence=0.553
+2026-12-02 12:57:32 | INFO     | app.api.v1.endpoints.scan | Scan scan_4141b942c33c completed with verdict=no_qr_found risk_level=SAFE confidence=0.547
+2026-12-02 12:57:33 | INFO     | app.api.v1.endpoints.scan | Scan scan_af463a535a10 completed with verdict=no_qr_found risk_level=SAFE confidence=0.550
+2026-12-02 12:57:37 | INFO     | app.api.v1.endpoints.scan | Scan scan_3c5821be20f2 completed with verdict=no_qr_found risk_level=SAFE confidence=0.544
+2026-12-02 12:57:38 | INFO     | app.api.v1.endpoints.scan | Scan scan_8f503e0a92d2 completed with verdict=no_qr_found risk_level=SAFE confidence=0.531
+2026-12-02 12:59:19 | INFO     | app.core.qr_shield_engine | QR Shield core engine path added to sys.path: C:\Users\SIDDU\Documents\GitHub\QR-Code-Phishing-Detection
+2026-12-02 12:59:19 | INFO     | app.services.qr_service | Loaded real QR Shield qr_detector + tamper_analysis engine modules
+2026-12-02 12:59:19 | INFO     | app.services.risk_service | Loaded real QR Shield risk_assessment engine module
+2026-12-02 12:59:19 | INFO     | app.services.url_service | Loaded real QR Shield url_analyzer engine module
+2026-12-02 12:59:19 | INFO     | main | QR Shield API starting up in 'development' mode
+2026-12-02 12:59:30 | INFO     | app.api.v1.endpoints.scan | Scan scan_2b4332866ec4 completed with verdict=safe risk_level=SAFE confidence=0.014
+2026-12-02 13:03:53 | INFO     | app.api.v1.endpoints.camera | Started IP camera stream for https://10.115.70.100:8081/video
+2026-12-02 13:14:46 | INFO     | app.api.v1.endpoints.camera | Stopped active IP camera stream
+2026-12-02 13:14:51 | INFO     | app.api.v1.endpoints.scan | Scan scan_d3de60513581 completed with verdict=no_qr_found risk_level=SAFE confidence=0.515
+2026-12-02 13:14:55 | INFO     | app.api.v1.endpoints.scan | Scan scan_4ad206b096a4 completed with verdict=no_qr_found risk_level=SAFE confidence=0.497
+2026-12-02 13:14:58 | INFO     | app.api.v1.endpoints.scan | Scan scan_990e80e27243 completed with verdict=no_qr_found risk_level=SAFE confidence=0.486
+2026-12-02 13:15:01 | INFO     | app.api.v1.endpoints.scan | Scan scan_f00e58880fa6 completed with verdict=no_qr_found risk_level=SAFE confidence=0.458
+2026-12-02 13:15:05 | INFO     | app.api.v1.endpoints.scan | Scan scan_8115754af50d completed with verdict=no_qr_found risk_level=SAFE confidence=0.467
+2026-12-02 13:15:08 | INFO     | app.api.v1.endpoints.scan | Scan scan_0a0cd5065064 completed with verdict=no_qr_found risk_level=SAFE confidence=0.502
+2026-12-02 13:15:10 | INFO     | app.api.v1.endpoints.scan | Scan scan_e8617a5520fd completed with verdict=safe risk_level=SAFE confidence=0.348
+>>>>>>> a227d429c27e62b1bf6f8c0d7b4770e1194d1ea8
