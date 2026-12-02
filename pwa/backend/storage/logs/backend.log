@@ -101,3 +101,15 @@
 2026-12-02 10:43:10 | INFO     | app.api.v1.endpoints.camera | Started IP camera stream for https://10.115.70.100:8080/video
 2026-12-02 10:43:11 | INFO     | app.api.v1.endpoints.scan | Scan scan_62d894332d0b completed with verdict=no_qr_found risk_level=SAFE confidence=0.555
 2026-12-02 10:43:14 | INFO     | app.api.v1.endpoints.scan | Scan scan_14e21447dbbe completed with verdict=no_qr_found risk_level=SAFE confidence=0.638
+2026-12-02 12:45:35 | INFO     | app.core.qr_shield_engine | QR Shield core engine path added to sys.path: C:\Users\nikhi\QR-Code-Phishing-Detection
+2026-12-02 12:45:35 | WARNING  | app.services.qr_service | qr_shield_core qr_detector/tamper_analysis modules not found (Could not find module 'C:\Users\nikhi\QR-Code-Phishing-Detection\pwa\backend\.venv\Lib\site-packages\pyzbar\libzbar-64.dll' (or one of its dependencies). Try using the full path with constructor syntax.). The scan endpoint will return 503 until QR_SHIELD_CORE_PATH points at a valid QR Shield engine checkout.
+2026-12-02 12:45:35 | INFO     | app.services.risk_service | Loaded real QR Shield risk_assessment engine module
+2026-12-02 12:45:35 | INFO     | app.services.url_service | Loaded real QR Shield url_analyzer engine module
+2026-12-02 12:49:25 | INFO     | app.core.qr_shield_engine | QR Shield core engine path added to sys.path: C:\Users\nikhi\QR-Code-Phishing-Detection
+2026-12-02 12:49:26 | INFO     | app.services.qr_service | Loaded real QR Shield qr_detector + tamper_analysis engine modules
+2026-12-02 12:49:26 | INFO     | app.services.risk_service | Loaded real QR Shield risk_assessment engine module
+2026-12-02 12:49:26 | INFO     | app.services.url_service | Loaded real QR Shield url_analyzer engine module
+2026-12-02 12:52:05 | INFO     | app.core.qr_shield_engine | QR Shield core engine path added to sys.path: C:\Users\nikhi\QR-Code-Phishing-Detection
+2026-12-02 12:52:05 | INFO     | app.services.qr_service | Loaded real QR Shield qr_detector + tamper_analysis engine modules
+2026-12-02 12:52:05 | INFO     | app.services.risk_service | Loaded real QR Shield risk_assessment engine module
+2026-12-02 12:52:05 | INFO     | app.services.url_service | Loaded real QR Shield url_analyzer engine module
