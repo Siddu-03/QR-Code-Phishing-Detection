@@ -61,7 +61,11 @@ export default function CameraScanner({
     async function startCamera() {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "environment" },
+          video: {
+            facingMode: "environment",
+            width: { ideal: 1280 },
+            height: { ideal: 720 },
+          },
           audio: false,
         });
 
@@ -170,8 +174,9 @@ export default function CameraScanner({
 
   function handleConnectIpCam(e: React.FormEvent) {
     e.preventDefault();
-    const trimmed = ipInput.trim();
+    const trimmed = ipInput.trim().replace(/^hhtp(s?):\/\//i, "http$1://");
     if (!trimmed) return;
+    setIpInput(trimmed);
     setStreamError(null);
     localStorage.setItem(STORAGE_KEY_URL, trimmed);
     setConnectedUrl(trimmed);

@@ -14,8 +14,11 @@ the repo root). `app.core.qr_shield_engine` adds that path to
 `sys.path` at import time; this module imports the real `detect_qr` and
 `TamperDetector` from it.
 """
+import os
+import tempfile
 from typing import Any, Dict
 
+import cv2
 import numpy as np
 
 from app.core.logger import get_logger
@@ -28,10 +31,12 @@ logger = get_logger(__name__)
 # --- Attempt to wire in the real qr_detector + tamper_analysis modules ---
 _CORE_AVAILABLE = False
 _detect_qr = None
+_auto_enhance = None
 _TamperDetector = None
 _DetectorWeights = None
 try:
     from src.qr_detector.qr_detector import detect_qr as _detect_qr  # type: ignore
+    from src.qr_detector.qr_enhancement import auto_enhance as _auto_enhance  # type: ignore
     from src.tamper_analysis.tamper_detector import TamperDetector as _TamperDetector  # type: ignore
     from src.tamper_analysis.tamper_detector import DetectorWeights as _DetectorWeights  # type: ignore
 
@@ -70,7 +75,26 @@ class QRService:
                 "Set QR_SHIELD_CORE_PATH to a valid QR Shield engine checkout."
             )
         try:
-            return _detect_qr(image_path)
+            result = _detect_qr(image_path)
+            if result.get("detected") or _auto_enhance is None:
+                return result
+
+            # Retry with QR enhancement (helps with webcam glare / low contrast / blur)
+            img = cv2.imread(image_path)
+            if img is None:
+                return result
+            enhanced = _auto_enhance(img).enhanced_image
+            fd, tmp_path = tempfile.mkstemp(suffix=".png", prefix="qr_enh_")
+            os.close(fd)
+            try:
+                if cv2.imwrite(tmp_path, enhanced):
+                    enh_result = _detect_qr(tmp_path)
+                    if enh_result.get("detected"):
+                        return enh_result
+            finally:
+                if os.path.exists(tmp_path):
+                    os.remove(tmp_path)
+            return result
         except (FileNotFoundError, ValueError) as exc:
             # A corrupt/missing file at this stage means our own upload
             # handling has a bug - surface it as an engine failure rather
